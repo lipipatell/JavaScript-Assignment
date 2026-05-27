@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>setTimeout and setInterval</title>
+
+    <style>
+        body{
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial, sans-serif;
+        }
+
+        #clock{
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript Timer Tasks</h2>
+
+    <p>Background color will change after 5 seconds</p>
+
+    
+    <div id="clock"></div>
+
+    <script>
+
+        // Task 1: Change background color after 5 seconds
+        setTimeout(function() {
+            document.body.style.backgroundColor = "lightblue";
+        }, 5000);
+
+
+        // Task 2: Digital Clock using setInterval
+        function showTime() {
+
+            let now = new Date();
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            // Add leading zero
+            if(minutes < 10){
+                minutes = "0" + minutes;
+            }
+
+            if(seconds < 10){
+                seconds = "0" + seconds;
+            }
+
+            let time = hours + ":" + minutes + ":" + seconds;
+
+            document.getElementById("clock").innerHTML = time;
+        }
+
+        // Update every second
+        setInterval(showTime, 1000);
+
+        // Call function immediately
+        showTime();
+
+    </script>
+
+</body>
+</html>
